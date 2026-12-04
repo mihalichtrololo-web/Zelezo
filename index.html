@@ -259,6 +259,20 @@ header h1{animation:glitch 7s infinite}
 .btn.primary,.add-set{position:relative}
 .add-set{background:linear-gradient(180deg,rgba(212,24,31,.14),transparent)}
 @media (prefers-reduced-motion:reduce){header::after,header h1{animation:none}#fx{display:none}}
+
+.quote{font-family:var(--display);font-style:italic;font-size:13px;letter-spacing:.03em;color:var(--muted);padding:2px 4px 10px 10px;border-left:2px solid var(--accent);margin:22px 0 12px;text-wrap:balance}
+.joke{margin-top:4px;font-size:12.5px;font-style:italic;color:var(--accent)}
+.card.rank h2{color:var(--accent);margin:2px 0 8px}
+.card.rank .bar{margin:0 0 8px}
+.empty.lazy{padding:16px 12px}
+#splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;text-align:center;
+  background:linear-gradient(180deg,rgba(6,4,4,.55),rgba(6,4,4,.92)),var(--art-b) center/cover no-repeat,#0b0a0a;transition:opacity .45s}
+#splash.out{opacity:0;pointer-events:none}
+#splash h1{font-family:var(--display);font-size:46px;letter-spacing:.12em;color:#efe7d8;text-shadow:0 0 22px rgba(212,24,31,.8);animation:glitch 2s infinite}
+#splash .sph{margin:12px 0 22px;color:#d3c8b6;font-style:italic;letter-spacing:.04em}
+#splash .sbar{width:220px;height:8px;border-radius:5px;background:#2a1213;margin:0 auto;overflow:hidden;border:1px solid #5a1a1d}
+#splash .sbar i{display:block;height:100%;background:linear-gradient(90deg,#8a0c12,#e0262c);animation:ld 1.4s ease-out forwards}
+@keyframes ld{from{width:0}to{width:100%}}
 </style>
 </head>
 <body>
@@ -423,6 +437,33 @@ function recLine(r){
 }
 const setStr=s=>(s.w>0?fmtN(s.w)+'×':'')+s.r;
 
+
+/* ---------- мемные тексты ---------- */
+const MEME={"set_added": ["Ещё один шаг по дороге страданий.", "Железо запомнило этот подход.", "Череп доволен. Мышцы пока нет.", "Подход записан. Судьба отложена.", "Ты снова выбрал насилие над гравитацией.", "Кровавый долг перед железом уменьшился.", "Ещё один кирпич в стену безумия.", "Записано. Теперь можешь дышать.", "Мрачный жнец одобряет.", "Железо не прощает слабой хватки.", "Подход завершён. Разум покинул чат.", "Твои суставы хотят поговорить.", "Ещё немного ближе к абсолютному хаосу.", "Записано в летопись страданий.", "Гриф сегодня видел многое.", "Ты пришёл сюда не за комфортом.", "Ещё один раунд против гравитации.", "Мышцы получили очередное письмо счастья.", "Подход добавлен. Покой отменяется.", "Тьма сгущается, а журнал пополняется."], "workout_done": ["Тренировка окончена. Ты выжил.", "Занавес опущен. Железо довольно.", "Сегодня ты не проиграл гравитации.", "Всё. Даже череп просит выходной.", "Ещё один день в летописи боли.", "Ты сделал это. Теперь исчезни в закат.", "Тело требует отпуск. Железо требует ещё.", "Сессия завершена. Душа загрузилась.", "Сегодняшний демон повержен.", "Кровавый журнал получил новую страницу.", "Работа сделана. Остальное — проблемы завтра.", "Ты пришёл обычным. Уходишь уставшим.", "Железо сегодня получило своё.", "Тренировка закрыта. Череп на полку.", "Победа над собой. Опять эта хрень."], "new_record": ["НОВЫЙ РЕКОРД. Железо склонилось.", "Гравитация получила по морде.", "Ты только что переписал летопись.", "Даже череп приподнял бровь.", "Старый рекорд отправлен в могилу.", "Вот это уже чёртова мощь.", "Сегодня ты стал тяжелее легенды.", "Новый предел найден. Скоро сломаем.", "Железо признало твоё превосходство.", "Так рождаются страшные истории.", "Гриф запомнит этот день.", "Рекорд пал. Следующий на очереди.", "Сегодня ты был проблемой для физики.", "Затмение подождёт. Тут рекорд.", "Это уже не тренировка. Это заявление."], "rest_day": ["Даже проклятому железу нужен покой.", "Сегодня меч лежит в ножнах.", "Восстановление — тоже часть войны.", "Черепу нужен технический перерыв.", "Сегодня можно не изображать демона.", "Мышцы чинят последствия твоих решений.", "Отдыхай. Завтра снова в подземелье.", "Сегодня гриф скучает без тебя.", "Тишина перед следующим кошмаром.", "Даже тьма иногда берёт выходной."], "rest_day_lazy": ["План был. Желание не загрузилось.", "Сегодня гравитация победила без боя.", "Железо ждало. Ты не пришёл.", "Летопись получила весьма пустую страницу.", "Даже скелет сегодня оказался дисциплинированнее.", "Пропуск засчитан. Отмазка тоже.", "Твой гриф уже начал скучать.", "Сегодня ты победил только будильник.", "Тренировка ушла искать нового хозяина.", "Ладно. Но завтра без этих фокусов."], "empty_stats": ["Пока здесь даже призракам нечего смотреть.", "История пуста. Начни свою легенду.", "Череп ждёт первых результатов.", "Ни одного подхода. Подозрительная тишина.", "Статистика спит вечным сном.", "Здесь пока только пыль и амбиции.", "Журнал ждёт первого сражения.", "Пора познакомить железо с твоим именем."], "loading": ["Точим железо...", "Пробуждаем тьму...", "Собираем останки...", "Куем новую легенду...", "Загружаем страдания...", "Поднимаем проклятый гриф...", "Черепа считают повторения...", "Ищем потерянную мотивацию...", "Собираем душу по частям...", "Разжигаем кузницу...", "Затмение приближается...", "Проверяем вес судьбы...", "Считаем грехи...", "Загружаем летопись...", "Почти выбрались из бездны..."], "ranks": ["Мешок с картошкой", "Подвальный череп", "Начинающий каторжник", "Ученик кузнеца", "Железный изгнанник", "Палач гравитации", "Рыцарь чёрного грифа", "Кровавый берсерк", "Разрушитель пределов", "Повелитель железа", "Проклятый титан", "Бог железа"], "daily_quote": ["Сила приходит. Иногда вместе с грыжей.", "Дисциплина сильнее мотивации. И скучнее.", "Железо не врёт. Оно просто тяжёлое.", "Вчера ты мог больше. Вчера ты был моложе.", "Каждый блин приближает к безумию.", "Путь к величию вымощен блинами.", "Твой главный враг сегодня — собственный диван.", "Сначала разминка. Потом драматическая музыка.", "Гравитация не уважает твои планы.", "Сильный духом. Уставший физически.", "Нет боли в статистике. Есть только цифры.", "Пока ты отдыхаешь, блины ждут.", "Даже скелет когда-то был новичком.", "Тренируйся так, будто завтра конец света.", "Мотивация ушла. Дисциплина осталась.", "Не ищи лёгкий путь. Ищи свободную лавку.", "Гриф тяжёлый. Жизнь тоже ничего.", "Судьба пишет книгу. Ты пишешь подходы.", "Не каждый герой носит плащ. Некоторые носят лямки.", "Сила — это когда будильник боится тебя.", "Твой прогресс не обязан быть красивым.", "Сегодняшний пот — завтрашняя статистика.", "Не спорь с железом. Оно не умеет уступать.", "В кузнице не спрашивают, удобно ли тебе.", "План был прост. Железо решило иначе.", "Каждый рекорд когда-то был смешным весом.", "Покой — временный союзник.", "Сначала подход. Потом философский кризис.", "Твоя легенда пока помещается в журнал.", "Будь сильнее вчерашнего мешка картошки."], "button_fail": ["Ты куда нажал, проклятый?", "Эта кнопка не подписывала договор.", "Мимо. Даже скелет попал бы.", "Попробуй ещё раз, воин интерфейса.", "Тьма не поняла твоего намерения.", "Нажатие ушло в другую реальность.", "Спокойно. Кнопка ещё жива.", "Кажется, ты разбудил не тот механизм."], "exercise_jokes": {"Приседания со штангой": ["Знакомство с гравитацией на близкой дистанции.", "Когда пол внезапно становится лучшим другом.", "Твои ноги подписали договор о страданиях."], "Жим лёжа": ["Лавка знает о тебе слишком много.", "Гриф сверху. Экзистенциальные вопросы снизу.", "Проверка дружбы с гравитацией."], "Становая тяга": ["Подними железо. Оставь проблемы на полу.", "Когда решил поднять не только самооценку.", "Спина просила приключений. Получила."], "Подтягивания": ["Гравитация опять пытается тебя удержать.", "Вверх — надежда. Вниз — реальность.", "Переговоры с перекладиной продолжаются."], "Бицепс": ["Маленькая мышца. Большие амбиции.", "Сгибай руку, разгибай эго.", "Сегодня рукавам будет тесно."]}};
+const sp=(a,seed)=>{let h=0;for(const c of String(seed))h=(h*31+c.charCodeAt(0))>>>0;return a[h%a.length]};
+const rp=a=>a[Math.floor(Math.random()*a.length)];
+function jokeFor(name){
+  const n=name.toLowerCase();let k=null;
+  if(/присед/.test(n)&&/штанг/.test(n))k='Приседания со штангой';
+  else if(/жим/.test(n)&&/лёжа|лежа/.test(n))k='Жим лёжа';
+  else if(/становая/.test(n))k='Становая тяга';
+  else if(/подтягиван/.test(n))k='Подтягивания';
+  else if(/бицепс/.test(n))k='Бицепс';
+  if(!k)return'';
+  return `<div class="joke">${esc(sp(MEME.exercise_jokes[k],name+ui.date))}</div>`;
+}
+const RANK_AT=[0,1000,5000,15000,40000,90000,180000,350000,600000,1000000,1800000,3000000];
+function lifeVolume(){let v=0;for(const d of Object.keys(S.logs))for(const a of Object.values(S.logs[d]))for(const x of a)if(validSet(x))v+=(x.w>0?x.w:40)*x.r;return v}
+function rankCard(){
+  const v=lifeVolume();let i=0;while(i+1<RANK_AT.length&&v>=RANK_AT[i+1])i++;
+  const next=MEME.ranks[i+1];const lo=RANK_AT[i],hi=RANK_AT[i+1];
+  const pct=next?Math.min(100,Math.round((v-lo)/(hi-lo)*100)):100;
+  const tons=v>=1000?fmtN(Math.round(v/100)/10)+' т':Math.round(v)+' кг';
+  return `<div class="card rank"><span class="muted small">Твоё звание</span><h2>${esc(MEME.ranks[i])}</h2>
+    <div class="bar" style="grid-template-columns:1fr"><div class="tr"><i style="width:${pct}%"></i></div></div>
+    <span class="small muted">Всего поднято: ${tons}${next?'. До «'+esc(next)+'»: '+pct+'%':'. Выше только небо.'}</span></div>`;
+}
+
 /* ---------- отрисовка ---------- */
 function applyTheme(){const r=document.documentElement;if(S.theme==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',S.theme)}
 function renderHead(){
@@ -463,9 +504,13 @@ function vToday(){
   const all=[...prog,...extra];
   let body='';
   if(!all.length){
-    body=`<div class="card empty rest"><b>День отдыха. Ну и хер с ним.</b>Сегодня железо не ждёт. Лежи, жри, восстанавливайся, слабак. Хочешь всё равно позвереть, жми кнопку ниже.</div>`;
+    body=`<div class="card empty rest"><b>День отдыха. Ну и хер с ним.</b>${esc(sp(MEME.rest_day,ui.date))} Хочешь всё равно позвереть, жми кнопку ниже.</div>`;
   }else body=all.map(id=>exCard(id,!prog.includes(id))).join('');
-  return `${wk}<div class="stack">${body}<button class="btn block" data-act="addextra">＋ Добавить упражнение на этот день</button></div>`;
+  const prof0=activeProfile();const planned0=prof0.on&&prof0.on[dowOf(ui.date)];
+  const did0=Object.values(S.logs[ui.date]||{}).some(a=>a.some(validSet));
+  const lazy=(ui.date<today&&planned0&&!did0)?`<div class="card empty lazy"><b>Пропуск</b>${esc(sp(MEME.rest_day_lazy,ui.date))}</div>`:'';
+  const quote=`<div class="quote">${esc(sp(MEME.daily_quote,ui.date))}</div>`;
+  return `${quote}${wk}<div class="stack">${lazy}${body}<button class="btn block" data-act="addextra">＋ Добавить упражнение на этот день</button></div>`;
 }
 function exCard(id,isExtra){
   const e=EX[id];const sets=(S.logs[ui.date]||{})[id]||[];
@@ -477,7 +522,7 @@ function exCard(id,isExtra){
     <span class="x">×</span>
     <div class="fld"><input type="text" inputmode="numeric" aria-label="Повторы, подход ${i+1}" data-in="r" data-ex="${id}" data-i="${i}" value="${s.r||''}" placeholder="0"><small>повт.</small></div>
     <button class="del" data-act="delset" data-ex="${id}" data-i="${i}" aria-label="Удалить подход ${i+1}">×</button></div>`).join('');
-  return `<section class="card"><div class="card-h"><div class="lead">${exImg(e,76,50)}<div><h3>${esc(e.name)}</h3><span class="tag">${GN[e.group]} · ${EQUIP[e.equip]}</span></div></div>
+  return `<section class="card"><div class="card-h"><div class="lead">${exImg(e,76,50)}<div><h3>${esc(e.name)}</h3><span class="tag">${GN[e.group]} · ${EQUIP[e.equip]}</span>${jokeFor(e.name)}</div></div>
     <div style="display:flex;gap:4px">${isExtra?`<button class="del" data-act="rmextra" data-ex="${id}" aria-label="Убрать из дня">✕</button>`:''}<button class="del" data-act="exinfo" data-ex="${id}" aria-label="Настройки упражнения">⋯</button></div></div>
     ${recLine(rec)}${last}
     <div class="sets">${rows}</div>
@@ -625,7 +670,7 @@ function vStats(){
   let vol=0;ds.filter(d=>d>=days[0]&&d<=today).forEach(d=>Object.values(S.logs[d]).forEach(a=>a.filter(validSet).forEach(s=>vol+=(s.w||0)*s.r)));
   const tiles=`<div class="tiles"><div class="tile"><b>${w7}</b><span>тренировок за 7 дней</span></div><div class="tile"><b>${m30}</b><span>за 30 дней</span></div><div class="tile"><b>${vol>=1000?fmtN(vol/1000)+' т':Math.round(vol)+' кг'}</b><span>объём за 7 дней</span></div></div>`;
   const head=`<div class="card"><h2>График тела</h2><p class="muted small" style="margin:2px 0 8px">${ui.statDay?'Нагрузка за '+fmtDate(ui.statDay)+'. Нажми на день ещё раз, чтобы показать все 7.':'Нагрузка за последние 7 дней. Нажми на день, чтобы посмотреть только его.'}</p>${strip}
-    ${empty?`<div class="empty" style="padding:14px 0 0">Пока нет записанных подходов. Впиши подходы на вкладке «Сегодня», и мышцы подсветятся.</div>`:''}
+    ${empty?`<div class="empty" style="padding:14px 0 0">${esc(sp(MEME.empty_stats,ui.statDay||'x'))} Впиши подходы на вкладке «Сегодня», и мышцы подсветятся.</div>`:''}
     ${bodySVG(m)}<div class="legend"><span>меньше</span><i></i><span>больше</span></div></div>`;
   // подходы по группам
   const rows=GR.map(([n,k])=>[n,sumM(cur,k)]).filter(r=>r[1]>0).sort((a,b)=>b[1]-a[1]);
@@ -653,7 +698,7 @@ function vStats(){
     +acc('radar','Распределение мышц (диаграмма)','Эта неделя в сравнении с прошлой',radarSVG(cur,prev))
     +acc('top','Основные упражнения','Чаще всего за последние 30 дней',topH)
     +acc('prog','Прогресс по упражнениям','Рост веса и повторов',prog)+`</div>`;
-  return `<div class="stack">${tiles}${head}${accs}</div>`;
+  return `<div class="stack">${rankCard()}${tiles}${head}${accs}</div>`;
 }
 function chart(pts){
   if(pts.length<2)return `<p class="muted small">Нужно минимум две тренировки, чтобы построить график.</p>`;
@@ -829,7 +874,7 @@ document.addEventListener('input',e=>{
 document.addEventListener('change',e=>{
   const t=e.target;
   if(t.dataset.in==='goal'){S.goals[t.dataset.ex]=t.value;save();render()}
-  if(t.dataset.in==='w'||t.dataset.in==='r'){const sets=(S.logs[ui.date]||{})[t.dataset.ex]||[];const s=sets[+t.dataset.i];if(s&&s.w===''&&s.r===''){}}
+  if(t.dataset.in==='w'||t.dataset.in==='r'){if(window.memeAfterSet)memeAfterSet(t.dataset.ex)}
 });
 document.addEventListener('toggle',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.sec)ui.open[t.dataset.sec]=t.open},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.sheet)closeSheet()});
@@ -856,9 +901,41 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.sheet)closeSheet
   },true);
   let tm;
   window.toast=m=>{tt.textContent=m;tt.classList.remove('on');void tt.offsetWidth;tt.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>tt.classList.remove('on'),1800)};
-  const PH=['+1 подход. Мясо растёт.','Записал. Не ной.','Боль временна, фоточки вечны.','Железо не врёт.','Ещё один. Слабак бы остановился.','Подход в кармане. Следующий!','Качай, пока не затрясёт.'];
   const old=A.addset;
-  A.addset=(v,el)=>{old(v,el);toast(pick(PH))};
+  A.addset=(v,el)=>{old(v,el);toast(rp(MEME.set_added))};
+  const seenRec=new Set(),seenDone=new Set();
+  window.memeAfterSet=ex=>{
+    const sets=((S.logs[ui.date]||{})[ex]||[]).filter(x=>validSet(x)&&x.w>0);
+    let rec=false;
+    if(sets.length){
+      const today_=Math.max(...sets.map(x=>e1rm(x.w,x.r)));
+      const prev=history(ex,ui.date).flatMap(h=>h.sets).filter(x=>x.w>0).map(x=>e1rm(x.w,x.r));
+      const key=ex+ui.date;
+      if(prev.length&&today_>Math.max(...prev)*1.001&&!seenRec.has(key)){
+        seenRec.add(key);rec=true;
+        toast(rp(MEME.new_record));splat(innerWidth/2,innerHeight/2.2,null);setTimeout(()=>splat(innerWidth*.3,innerHeight/2,null),150);setTimeout(()=>splat(innerWidth*.7,innerHeight/2.4,null),300);
+      }
+    }
+    const {prog}=dayExercises(ui.date);
+    if(prog.length&&!seenDone.has(ui.date)&&prog.every(id=>((S.logs[ui.date]||{})[id]||[]).some(validSet))){
+      seenDone.add(ui.date);
+      setTimeout(()=>toast(rp(MEME.workout_done)),rec?2000:0);
+    }
+  };
+  // тап мимо кнопок: иногда ругается
+  document.addEventListener('click',e=>{
+    const t=e.target;
+    if(!t.closest('.card')||t.closest('button,input,select,textarea,summary,label,a,[data-act]'))return;
+    if(Math.random()<.15)toast(rp(MEME.button_fail));
+  });
+  // заставка при запуске
+  if(!reduce){
+    const sp_=document.createElement('div');sp_.id='splash';
+    sp_.innerHTML=`<div class="sbox"><h1>ЖЕЛЕЗО</h1><div class="sph">${esc(rp(MEME.loading))}</div><div class="sbar"><i></i></div></div>`;
+    document.body.appendChild(sp_);
+    const gone=()=>{sp_.classList.add('out');setTimeout(()=>sp_.remove(),500)};
+    sp_.addEventListener('click',gone);setTimeout(gone,1500);
+  }
 })();
 applyTheme();render();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
