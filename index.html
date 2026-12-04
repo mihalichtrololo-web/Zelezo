@@ -233,6 +233,32 @@ h2,.preset h3{letter-spacing:.05em}
 .empty.rest{background:linear-gradient(180deg,rgba(8,6,6,.5),rgba(8,6,6,.92)),var(--art-d) center/cover no-repeat,#0b0a0a;color:#d3c8b6;padding:72px 14px 18px;border-color:var(--line)}
 .empty.rest b{color:#fff;font-family:var(--display);font-size:22px;letter-spacing:.06em;text-transform:uppercase}
 .preset{background:linear-gradient(135deg,var(--soft),var(--surface))}
+
+/* ---- кровища ---- */
+#fx{position:fixed;inset:0;z-index:80;pointer-events:none;overflow:hidden}
+#fx i{position:absolute;display:block}
+#fx .smear{background:linear-gradient(180deg,#e0262c 0%,#8a0c12 60%,rgba(138,12,18,0) 100%);border-radius:10px;animation:smear 1s ease-out forwards}
+@keyframes smear{0%{clip-path:inset(0 0 100% 0);opacity:.9}55%{clip-path:inset(0 0 0 0);opacity:.9}100%{clip-path:inset(0 0 -40% 0);opacity:0;transform:translateY(18px)}}
+#fx .blob{width:46px;height:46px;margin:-23px 0 0 -23px;background:#b3121a;border-radius:43% 57% 52% 48%/55% 45% 55% 45%;animation:blob .8s ease-out forwards}
+@keyframes blob{0%{transform:rotate(var(--r)) scale(0);opacity:1}25%{transform:rotate(var(--r)) scale(var(--s));opacity:1}100%{transform:rotate(var(--r)) scale(calc(var(--s)*1.15));opacity:0}}
+#fx .pt{border-radius:50%;background:#c4141b;margin:-3px;animation:pt .7s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes pt{to{transform:translate(var(--dx),calc(var(--dy) + 34px));opacity:0}}
+#fx .dr{height:0;border-radius:0 0 999px 999px;background:linear-gradient(180deg,#b3121a,#7a0a0f);animation:dr 1.3s cubic-bezier(.4,0,.8,.6) forwards}
+@keyframes dr{0%{height:0;opacity:1}60%{height:var(--len);opacity:1}100%{height:var(--len);transform:translateY(40px);opacity:0}}
+#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:85;max-width:86%;padding:10px 16px;border-radius:8px;background:#1a0607;color:#efe7d8;border:1px solid var(--accent);box-shadow:0 0 18px rgba(212,24,31,.55);font-family:var(--display);font-weight:700;letter-spacing:.04em;font-size:14px;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1;animation:shake .35s}
+@keyframes shake{0%,100%{transform:translateX(-50%)}25%{transform:translateX(calc(-50% - 4px)) rotate(-1deg)}75%{transform:translateX(calc(-50% + 4px)) rotate(1deg)}}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-27px;height:28px;z-index:6;pointer-events:none;transform-origin:top;animation:hdrip 5s ease-in-out infinite;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='28' viewBox='0 0 240 28'%3E%3Cpath fill='%23b3121a' d='M0 0H240V5C236 5 236 7 234 7C230 7 232 22 228 22C224 22 226 7 222 7C200 7 200 9 196 9C192 9 194 16 190 16C186 16 188 9 184 9C160 9 158 6 154 6C150 6 152 26 147 26C142 26 144 6 140 6C110 6 108 8 104 8C100 8 102 14 98 14C94 14 96 8 92 8C60 8 58 5 54 5C50 5 52 19 48 19C44 19 46 5 42 5C20 5 14 7 10 7C6 7 8 12 4 12C2 12 2 6 0 5Z'/%3E%3C/svg%3E") repeat-x top/240px 28px}
+@keyframes hdrip{0%,100%{transform:scaleY(.82)}50%{transform:scaleY(1.12)}}
+header{z-index:5}
+header h1{animation:glitch 7s infinite}
+@keyframes glitch{0%,92%,100%{text-shadow:0 2px 8px #000;transform:none}93%{text-shadow:3px 0 #ff1f2a,-3px 0 #00e5ff;transform:translateX(2px) skewX(-6deg)}95%{text-shadow:-3px 0 #ff1f2a,3px 0 #00e5ff;transform:translateX(-2px)}97%{text-shadow:0 2px 8px #000;transform:none}}
+.card{background:radial-gradient(circle at 100% 0,rgba(150,10,16,.32),transparent 38%),radial-gradient(circle at 0 100%,rgba(100,6,10,.28),transparent 34%),var(--surface)}
+.stack>.card:nth-child(odd){transform:rotate(-.25deg)}.stack>.card:nth-child(even){transform:rotate(.25deg)}
+.btn.primary,.add-set{position:relative}
+.add-set{background:linear-gradient(180deg,rgba(212,24,31,.14),transparent)}
+@media (prefers-reduced-motion:reduce){header::after,header h1{animation:none}#fx{display:none}}
 </style>
 </head>
 <body>
@@ -437,7 +463,7 @@ function vToday(){
   const all=[...prog,...extra];
   let body='';
   if(!all.length){
-    body=`<div class="card empty rest"><b>День отдыха</b>В этот день у «${esc(activeProfile().name)}» тренировки нет. Можно добавить упражнения вручную или назначить день на вкладке «Программа».</div>`;
+    body=`<div class="card empty rest"><b>День отдыха. Ну и хер с ним.</b>Сегодня железо не ждёт. Лежи, жри, восстанавливайся, слабак. Хочешь всё равно позвереть, жми кнопку ниже.</div>`;
   }else body=all.map(id=>exCard(id,!prog.includes(id))).join('');
   return `${wk}<div class="stack">${body}<button class="btn block" data-act="addextra">＋ Добавить упражнение на этот день</button></div>`;
 }
@@ -808,6 +834,32 @@ document.addEventListener('change',e=>{
 document.addEventListener('toggle',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.sec)ui.open[t.dataset.sec]=t.open},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.sheet)closeSheet()});
 
+
+/* ---------- кровища и мемы ---------- */
+(function(){
+  const fx=document.createElement('div');fx.id='fx';document.body.appendChild(fx);
+  const tt=document.createElement('div');tt.id='toast';document.body.appendChild(tt);
+  const R=(a,b)=>a+Math.random()*(b-a);const pick=a=>a[Math.floor(Math.random()*a.length)];
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function add(c,css,ms){const e=document.createElement('i');e.className=c;e.style.cssText=css;fx.appendChild(e);setTimeout(()=>e.remove(),ms);return e}
+  function splat(x,y,rect){
+    if(reduce)return;
+    if(rect)add('smear',`left:${rect.left}px;top:${rect.top}px;width:${rect.width}px;height:${rect.height}px`,1100);
+    add('blob',`left:${x}px;top:${y}px;--r:${R(0,360)}deg;--s:${R(.8,1.5)}`,900);
+    for(let i=0;i<9;i++){const a=R(0,6.283),d=R(18,70),z=R(3,8);add('pt',`left:${x}px;top:${y}px;width:${z}px;height:${z}px;--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d}px`,800)}
+    for(let i=0;i<4;i++)add('dr',`left:${x+R(-22,22)}px;top:${y}px;width:${R(5,10)}px;--len:${R(60,200)}px;animation-duration:${R(.9,1.6)}s;animation-delay:${R(0,.15)}s`,1900);
+  }
+  document.addEventListener('click',e=>{
+    const t=e.target.closest('button,.day,.row,.gtile');
+    if(!t||t.closest('#toast'))return;
+    splat(e.clientX,e.clientY,t.getBoundingClientRect());
+  },true);
+  let tm;
+  window.toast=m=>{tt.textContent=m;tt.classList.remove('on');void tt.offsetWidth;tt.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>tt.classList.remove('on'),1800)};
+  const PH=['+1 подход. Мясо растёт.','Записал. Не ной.','Боль временна, фоточки вечны.','Железо не врёт.','Ещё один. Слабак бы остановился.','Подход в кармане. Следующий!','Качай, пока не затрясёт.'];
+  const old=A.addset;
+  A.addset=(v,el)=>{old(v,el);toast(pick(PH))};
+})();
 applyTheme();render();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
